@@ -5,22 +5,25 @@ import ListItem from '@mui/material/ListItem';
 import Drawer from '@mui/material/Drawer';
 import Button from '@mui/material/Button';
 import MenuIcon from '@mui/icons-material/Menu';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import FavoriteIcon from '@mui/icons-material/Favorite';
-// import Button from '@mui/material/Button';
+import { UserContext } from '../context/userInformation';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 import "./component.css";
-import { useState } from 'react';
+import { useState , useContext } from 'react';
+import {Link} from  "react-router-dom";
 export default function SideBarr({width}) {
     const [open, setOpen] = useState(false);
 
   const toggleDrawer = (newOpen)=>{
     setOpen(newOpen);
   };
+    const {userInformation, updateUserInformation} = useContext(UserContext);
   const myList = width >950 ?  ['Dashbord', 'favorise', 'arabia'] : ['Dashbord', 'favorise', 'arabia',"All Product",'Filter Products','Categories','Users']
   const DrawerList = (
     <Box sx={{ width: 150 }} role="presentation" onClick={width >950 ? ()=>{toggleDrawer(false)}:undefined}>
@@ -37,9 +40,20 @@ export default function SideBarr({width}) {
         ))}
       </List>
       <Divider />
+      <div className={`${userInformation?.user?.name ? "hidden":""}`}>
+      <Link to="/login">
       <Button  variant="outlined" sx={{marginTop:1 , marginLeft:1,width:"90%"}} endIcon={<ArrowForwardIcon/>}>
  Login
 </Button>
+</Link>
+</div>
+ <div className={`${userInformation?.user?.name ? "":"hidden"}`}>
+      <Link to="/login">
+      <Button  variant="outlined" sx={{marginTop:1 , marginLeft:1,width:"90%"}} endIcon={<ArrowBackIcon/>}>
+ Lougout
+</Button>
+</Link>
+</div>
     </Box>
   );
 if(width >950){

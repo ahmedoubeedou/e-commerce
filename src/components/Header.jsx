@@ -2,15 +2,23 @@
 import { Link } from "react-router-dom";
 import  CustomizedInputBase from "./componentHeadr/BareRecherche";
 import "./component.css";
+import { useContext } from "react";
+import { UserContext } from '../context/userInformation';
+import Avatar from '@mui/material/Avatar';
+import logo from "../assets/logo/ecommerce-logo-design-vector.jpg"
 export default function Header()
 {
+      const {userInformation, updateUserInformation} = useContext(UserContext);
     return (
 <header className="header flex items-center justify-between">
    <div>
     <div className="m-2">
-        <img src="/public/logo/ecommerce-logo-design-vector.jpg" className="w-16 "/>
+        <img src={logo} className="w-16 "/>
     </div>
-
+   </div>
+   <div className={`"flex items-center justify-center flex-col gap-1" ${userInformation?.user?.name ? "":"hidden"}`}>
+<Avatar alt={userInformation?.user?.name} src={userInformation?.user?.avatar} />
+<span className="ml-2">{userInformation?.user?.name}</span>
    </div>
    <div>
     < CustomizedInputBase/>
@@ -23,7 +31,7 @@ export default function Header()
         <Link to="/"><li className="hover">Users</li></Link>
     </ul>
    </nav>
-   <div className="corrige-ui"/>
+   <div className="corrige-ui" />
 </header>
     )
 }

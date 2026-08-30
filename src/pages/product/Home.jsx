@@ -1,14 +1,15 @@
-import { useEffect, useReducer ,  useState } from "react";
+import { useEffect, useReducer ,  useState ,useContext } from "react";
 import Cards from "../../components/Cards";
 import {reducer} from  "../../hooks/Reducer";
 import {getAllProduct} from "../../services/productApi";
+import { UserContext } from '../../context/userInformation';
 import "./product.css";
 import Header from "../../components/Header";
 import SideBarr from "../../components/SideBarr";
 export default function Home()
 {
     const [width , setWidth ] = useState(window.innerWidth);
-
+    const {userInformation, updateUserInformation} = useContext(UserContext);
 const [product , dispatch ] = useReducer(reducer , []) ;
 useEffect(()=>{
     async function getAll()
@@ -17,10 +18,9 @@ const response = await getAllProduct();
 dispatch({type:"getAll",payload:{response:response}})
 }
 getAll();
-
 }
 ,[])
-
+// console.log(userInformation)
 useEffect(()=>{
   function changelargeur(){
     setWidth(window.innerWidth)
