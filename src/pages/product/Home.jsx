@@ -6,8 +6,10 @@ import { UserContext } from '../../context/userInformation';
 import "./product.css";
 import Header from "../../components/Header";
 import SideBarr from "../../components/SideBarr";
+import { Link } from "react-router-dom";
 export default function Home()
 {
+    
     const [width , setWidth ] = useState(window.innerWidth);
     const {userInformation, updateUserInformation} = useContext(UserContext);
 const [product , dispatch ] = useReducer(reducer , []) ;
@@ -32,7 +34,7 @@ return ()=>{
 },[])
 let Allproduct = product.map((el)=>{
 
-    return <Cards key={el.id} products = {el}/>
+    return <Link key={el.id} to={`/singlproduct/${el.id}`}> <Cards  products = {el}/> </Link>
 })
     return(
        <div className="container w-full bg-red" >

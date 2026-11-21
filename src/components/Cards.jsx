@@ -17,7 +17,7 @@ export default function Cards({products}){
     <Card sx={{ maxWidth: 345 , margin:"auto" , minHeight:200}}>
       <CardHeader
         avatar={
-          <Avatar sx={{ bgcolor: red[500] }} aria-label="recipe" src={products.images}>
+          <Avatar sx={{ bgcolor: red[500] }} aria-label="recipe" src={products.thumbnail}>
             
           </Avatar>
         }
@@ -32,8 +32,9 @@ export default function Cards({products}){
       <CardMedia
         component="img"
         height="190"
-        image={products.category.image}
+        image={products.thumbnail}
         alt="Paella dish"
+    
       />
       
       <CardContent>

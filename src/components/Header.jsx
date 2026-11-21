@@ -8,7 +8,7 @@ import Avatar from '@mui/material/Avatar';
 import logo from "../assets/logo/ecommerce-logo-design-vector.jpg"
 export default function Header()
 {
-      const {userInformation, updateUserInformation} = useContext(UserContext);
+    const {userInformation, updateUserInformation} = useContext(UserContext);
     return (
 <header className="header flex items-center justify-between">
    <div>

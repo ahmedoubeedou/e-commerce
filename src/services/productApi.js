@@ -1,9 +1,9 @@
 import axios from "axios";
-const pathUrl = "https://api.escuelajs.co/api/v1";
+const pathUrl = "https://dummyjson.com";
 export async function getAllProduct()
 {
 let response = await axios.get(`${pathUrl}/products`);
-return response.data;
+return response.data.products;
 }
 export async function login(user)
 {
@@ -19,4 +19,8 @@ export async function getUserInformation(token)
         'Authorization': `Bearer ${token}`
       }});
     return response.data;
+}
+export async function getSinglProduct(id) {
+    let response = axios.get(`${pathUrl}/products/${id}`)
+    return response
 }
