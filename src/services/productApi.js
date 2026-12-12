@@ -1,5 +1,5 @@
 import axios from "axios";
-const pathUrl = "https://dummyjson.com";
+const pathUrl = "https://dummyjson.com"; 
 export async function getAllProduct()
 {
 let response = await axios.get(`${pathUrl}/products`);
@@ -21,6 +21,6 @@ export async function getUserInformation(token)
     return response.data;
 }
 export async function getSinglProduct(id) {
-    let response = axios.get(`${pathUrl}/products/${id}`)
-    return response
+    let response = await axios.get(`${pathUrl}/products/${id}`)
+    return response.data;
 }
