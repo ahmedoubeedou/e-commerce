@@ -1,7 +1,7 @@
 import { useState } from "react";
 // ======== composent mui =============
-import {Chip} from "@mui/material";
-export default function Gallery({ product, discount }) {
+import { Chip } from "@mui/material";
+function Gallery({ product, discount = 0 }) {
   const images = product.images?.length ? product.images : [product.thumbnail];
   const [current, setCurrent] = useState(0);
   return (
@@ -14,10 +14,7 @@ export default function Gallery({ product, discount }) {
             className="absolute! left-4 top-4 font-bold!"
           />
         )}
-        <img
-          src={images[current]}
-          alt={product.title}
-        />
+        <img src={images[current]} alt={product.title} />
       </div>
 
       {images.length > 1 && (
@@ -32,6 +29,7 @@ export default function Gallery({ product, discount }) {
               }`}
             >
               <img src={src} alt="" className="h-full w-full object-contain" />
+             
             </button>
           ))}
         </div>
@@ -39,3 +37,4 @@ export default function Gallery({ product, discount }) {
     </div>
   );
 }
+export default  Gallery;

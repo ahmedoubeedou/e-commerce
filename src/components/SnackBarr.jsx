@@ -1,6 +1,6 @@
 import { Snackbar } from "@mui/material";
 
-export default function AppSnackbar({ message, onClose }) {
+function AppSnackbar({ message, onClose }) {
   const handleClose = (event, reason) => {
     if (reason === "clickaway") return;
     onClose();
@@ -15,3 +15,4 @@ export default function AppSnackbar({ message, onClose }) {
     />
   );
 }
+export default  Snackbar;
