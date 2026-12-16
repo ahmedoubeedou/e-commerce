@@ -12,8 +12,6 @@ import ShareIcon from "@mui/icons-material/Share";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 function Cards({ products , modifieState}) {
-
-
   return (
     <Card sx={{ maxWidth: 345, margin: "auto", minHeight: 200 }}>
       <CardHeader
@@ -39,7 +37,6 @@ function Cards({ products , modifieState}) {
         alt="Paella dish"
         onClick={(e)=>{modifieState(e.target.src , products)}}
       />
-
       <CardContent>
         <Typography variant="body2" sx={{ color: "text.secondary" }}>
           {products.description}
@@ -54,7 +51,7 @@ function Cards({ products , modifieState}) {
           <ShareIcon />
         </IconButton>
         <ExpandMoreIcon />
-         <h1>Babab Test</h1>
+      
       </CardActions>
     </Card>
   );

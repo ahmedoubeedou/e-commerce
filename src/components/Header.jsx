@@ -1,12 +1,12 @@
 //import fichier css
 import { Link } from "react-router-dom";
-import CustomizedInputBase from "./componentHeadr/BareRecherche";
+import BareRecherche from "./componentHeadr/BareRecherche";
 import "./component.css";
 import { useContext } from "react";
 import { UserContext } from "../context/userInformation";
 import Avatar from "@mui/material/Avatar";
 import logo from "../assets/logo/ecommerce-logo-design-vector.jpg";
-function Header() {
+function Header({recherche}) {
   const { userInformation, updateUserInformation } = useContext(UserContext);
   return (
     <header className="header flex items-center justify-between">
@@ -25,7 +25,8 @@ function Header() {
         <span className="ml-2">{userInformation?.user?.name}</span>
       </div>
       <div>
-        <CustomizedInputBase />
+        <BareRecherche  recherche = {recherche}/>
+          {/* <input type="text" /> */}
       </div>
       <nav className="nav">
         <ul className="flex gap-2">
